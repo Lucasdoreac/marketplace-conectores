@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Caminho oficial e limitações para integrações de Ads Mercado Livre, Amazon e Claude MCP."><title>Integrações e fontes oficiais | TACOS em foco</title><link rel="stylesheet" href="site.css"></head><body><main><header><div class="eyebrow">Guia técnico · sem conexão ativa</div><h1>O que falta para integrar Ads e Claude</h1><p class="lead">Um roteiro para evoluir a análise manual com autorização explícita, APIs oficiais e ferramentas somente de leitura.</p><p><a href="index.html">← Voltar à calculadora</a></p></header><section aria-labelledby="path-title">
+  <h2 id="path-title">Caminho realista para uma integração</h2>
+  <p>Este repositório ainda contém um analisador local de CSV e esta página estática. <strong>Não há API conectada, conector funcional, servidor MCP, integração pronta com Claude ou acesso a contas.</strong> Nada aqui pede credenciais ou autoriza uma conta.</p>
+  <ol class="steps">
+    <li><strong>Confirmar as fontes:</strong> definir com a titular a conta, os relatórios, período, moeda e significado de vendas totais/atribuídas. Product Ads e vendas do marketplace são conjuntos de dados distintos.</li>
+    <li><strong>Autorizar cada API oficialmente:</strong> no Mercado Livre, registrar aplicativo e usar OAuth/permissões apropriadas de Advertising e leitura de vendas, quando elegíveis. Na Amazon, Ads API e SP-API têm cadastros, escopos e autorizações separados; aprovação/acesso dependem das regras da Amazon e da conta.</li>
+    <li><strong>Construir um conector de leitura:</strong> obter tokens pelo fluxo oficial, guardar segredos apenas no servidor/gerenciador de segredos, aplicar mínimo privilégio, tratar expiração/paginação/limites e normalizar período, moeda e métricas. Testar com dados autorizados e sem PII antes de uso.</li>
+    <li><strong>Expor ao Claude via MCP, se aprovado:</strong> implementar ferramentas MCP somente de leitura que devolvam agregados e avisos de qualidade. Claude pode conectar a um servidor MCP remoto HTTPS ou, em outro arranjo, a um servidor local; são configurações diferentes e exigem hospedagem/autorização. Uma <em>skill</em> pode orientar o uso de ferramentas, mas não cria a API, não concede acesso e não é um conector.</li>
+    <li><strong>Manter escrita desligada:</strong> qualquer ação de campanha seria outro escopo, com autorização explícita, revisão humana e salvaguardas. Esta proposta não supõe que a titular queira parar anúncios.</li>
+  </ol>
+  <p class="small">Para Mercado Livre, confirme sempre os endpoints atuais: a documentação informa que recursos legados de Product Ads foram desativados em 26/02/2026. Tutoriais antigos podem não funcionar.</p>
+</section>
+<section aria-labelledby="sources-title">
+  <h2 id="sources-title">Documentação oficial</h2>
+  <ul class="link-list">
+    <li><a href="https://developers.mercadolivre.com.br/pt_br/product-ads-leitura" target="_blank" rel="noopener">Mercado Livre Developers — Product Ads (leitura e métricas)</a></li>
+    <li><a href="https://developers.mercadolivre.com.br/pt_br/busca-de-produtos-por-vendedor/gestao-de-identidades-e-acessos-oauth-e-tokens" target="_blank" rel="noopener">Mercado Livre Developers — OAuth e tokens</a></li>
+    <li><a href="https://advertising.amazon.com/about-api" target="_blank" rel="noopener">Amazon Ads — acesso à API de publicidade</a></li>
+    <li><a href="https://developer-docs.amazon.com/sp-api/docs/authorizing-selling-partner-api-applications" target="_blank" rel="noopener">Amazon SP-API — autorização de aplicações de vendedores</a></li>
+    <li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Claude Help — configurar conectores MCP remotos</a></li>
+    <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">Model Context Protocol — introdução oficial</a></li>
+  </ul>
+  <p class="small">A documentação define elegibilidade e requisitos que podem mudar. Leia os termos e fluxos atuais antes de desenvolver; não entregue credenciais a terceiros ou coloque segredos no GitHub.</p>
+</section><section><h2>Estado atual</h2><p>Hoje há uma calculadora client-side e um analisador local de CSV. Não existe conta autorizada, credencial, API funcional, sincronização, servidor MCP ou acesso ao Claude. A página não solicita segredos.</p><p>A Amazon Ads API não é a Amazon SP-API; para métricas Ads e vendas de varejo podem ser necessárias autorizações e integrações separadas. O MCP do Mercado Pago, por sua vez, não conecta Ads.</p></section><p class="footer"><a href="index.html">Voltar à calculadora</a> · Nenhuma credencial deve ser enviada ou incluída no repositório.</p></main></body></html>
