@@ -1,0 +1,6 @@
+date,marketplace,sku,total_sales,ad_spend,ad_attributed_sales
+2026-10-01,Amazon,SKU-A,1000.00,75.00,600.00
+2026-10-02,Amazon,SKU-B,500.00,40.00,250.00
+2026-10-03,Mercado Livre,SKU-C,800.00,40.00,500.00
+2026-10-04,Mercado Livre,SKU-C,200.00,10.00,100.00
+2026-11-01,Amazon,SKU-A,0.00,5.00,0.00
