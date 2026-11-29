@@ -43,6 +43,7 @@
     if(!String($('period').value||'').trim()){message.textContent='Informe o período usado para comparar os relatórios.';$('period').focus();return;}
     if(target===null||Number.isNaN(target)||target>100){message.textContent='Informe uma meta TACOS entre 0 e 100%.';$('target').focus();return;}
     if(fee!==null&&Number.isNaN(fee)){message.textContent='A mensalidade opcional deve ser um valor não negativo em formato brasileiro.';$('toolfee').focus();return;}
+    $('fee-summary').textContent=fee===null?'Assinatura da ferramenta não informada; mantenha esse custo separado.':'Assinatura da ferramenta: '+fmtMoney(fee,'USD')+'/mês (software, separado de Ads; fora de TACOS/ACOS).';
     const ok1=showCard('ml',target),ok2=showCard('amz',target);
     if(!ok1||!ok2)message.textContent='Confira os campos marcados nos dois marketplaces; os resultados não usam dados conectados.';
   }
@@ -55,7 +56,7 @@
   });
   $('reset').addEventListener('click',()=>{
     ['period','toolfee','ml-sales','ml-spend','ml-attributed','amz-sales','amz-spend','amz-attributed'].forEach(id=>$(id).value='');
-    $('target').value='7,5';$('ml-currency').value='BRL';$('amz-currency').value='BRL';$('form-message').textContent='Campos limpos.';
+    $('target').value='7,5';$('ml-currency').value='BRL';$('amz-currency').value='BRL';$('fee-summary').textContent='Assinatura da ferramenta não informada; mantenha esse custo separado.';$('form-message').textContent='Campos limpos.';
     for(const id of ['ml-result','amz-result']){$(id).replaceChildren();const title=document.createElement('div');title.className='result-title';title.textContent='Resultado dos valores digitados';const p=document.createElement('p');p.className='small';p.textContent='Preencha vendas e gasto e toque em calcular.';$(id).append(title,p);}
   });
   document.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{if($('form-message').textContent.startsWith('Exemplo fictício'))$('form-message').textContent='';}));
