@@ -42,3 +42,26 @@ The program opens the supplied CSV in read-only mode and prints a summary; it wr
 ```sh
 python3 -m unittest -v
 ```
+
+
+## Expansão: painel manual para TACOS/ACOS
+
+A página `index.html` foi ampliada para servir como calculadora móvel em português para Mercado Livre/Product Ads e Amazon Ads. Ela recebe somente valores digitados manualmente e calcula, separadamente por marketplace, TACOS e ACOS; a meta inicial é 7,5%. A assinatura mensal de uma ferramenta de Ads em USD aparece como despesa distinta, sem conversão cambial e sem ser incluída nos indicadores.
+
+### Situação antes desta expansão
+
+No commit base `adcfbd0` (29/11/2026), o repositório tinha uma página estática inicial e um analisador local de CSV, com amostra fictícia. A branch padrão era `main`; o GitHub Pages já estava publicado a partir da raiz de `main` em `https://lucasdoreac.github.io/marketplace-conectores/`. Havia apenas a branch `main` e nenhum PR aberto. Não havia APIs, MCP, integração com Claude, credenciais autorizadas ou conexão com contas. Esta expansão foi preparada numa branch separada, sem editar `main` nem incorporar PR.
+
+### Limites da página
+
+- Não consulta contas nem APIs, não lê arquivos CSV, não sincroniza ou altera anúncios, e não afirma que qualquer valor digitado seja real ou conferido.
+- TACOS usa gasto Ads dividido por vendas totais (orgânicas + atribuídas, sem dupla contagem); ACOS usa gasto Ads dividido por vendas atribuídas informadas manualmente. São métricas diferentes.
+- Meta TACOS de 7,5% é uma referência configurável, não promessa de rentabilidade. A calculadora não contém margem, taxas, impostos, devoluções ou logística.
+- Os cálculos são executados no navegador; o HTML não inclui analytics, cookies, armazenamento local nem envio de valores. Os campos são temporários e se perdem ao recarregar/fechar a página.
+- Não insira credenciais, dados de clientes ou identificadores de pedidos. A mensalidade da ferramenta em USD é custo de software à parte do gasto em mídia e não é convertida automaticamente.
+
+### Caminho de integração (ainda não implementado)
+
+O caminho futuro exige autorização separada da titular em cada plataforma, desenvolvimento de integrações oficiais e atualização de tokens em armazenamento seguro no servidor. Mercado Livre Product Ads e vendas têm escopos/dados diferentes; Amazon Ads API e SP-API também são APIs separadas, sujeitas a cadastro, elegibilidade e aprovação. Depois de validar dados agregados, pode-se implementar um MCP de leitura e configurar um conector MCP remoto/local com Claude. Uma skill pode orientar o uso de ferramentas já existentes, mas não cria acesso ou integração. Nenhum passo deste roteiro pede que credenciais sejam enviadas ou publicadas.
+
+Documentação oficial e detalhes do cálculo estão na própria página. A referência de Product Ads alerta que endpoints antigos foram desativados em 26/02/2026; use somente recursos atuais da documentação oficial.
